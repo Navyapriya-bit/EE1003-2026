@@ -1,0 +1,256 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{txfonts}
+\usepackage{tkz-euclide}
+\usepackage{listings}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{gvv}
+\usepackage{lmodern}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{labelformat=empty}  % removes "Figure:"
+
+
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+
+\usepackage{tcolorbox}
+\tcbuselibrary{minted,breakable,xparse,skins}
+
+
+
+\definecolor{bg}{gray}{0.95}
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+	breakable=true,
+	listing engine=minted,
+	listing only,
+	minted language=#2,
+	minted style=default,
+	minted options={%
+		linenos,
+		gobble=0,
+		breaklines=true,
+		breakafter=,,
+		fontsize=\small,
+		numbersep=8pt,
+		#1},
+	boxsep=0pt,
+	left skip=0pt,
+	right skip=0pt,
+	left=25pt,
+	right=0pt,
+	top=3pt,
+	bottom=3pt,
+	arc=5pt,
+	leftrule=0pt,
+	rightrule=0pt,
+	bottomrule=2pt,
+	toprule=2pt,
+	colback=bg,
+	colframe=orange!70,
+	enhanced,
+	overlay={%
+		\begin{tcbclipinterior}
+			\fill[orange!20!white] (frame.south west) rectangle ([xshift=20pt]frame.north west);
+	\end{tcbclipinterior}},
+	#3,
+}
+\lstset{
+	language=C,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	stringstyle=\color{orange},
+	commentstyle=\color{green!60!black},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	breaklines=true,
+	showstringspaces=false,
+}
+\begin{document}
+\title 
+{3.0.45}
+\date{March 25,2026}
+
+\author 
+{Navya Priya - EE25BTECH11045}
+\graphicspath{./figs}
+
+\frame{\titlepage}
+\begin{frame}{Question}
+The probability density function (PDF) of a random variable X is as shown below.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\columnwidth]{figs/PDF.png}
+\label{fig:graph.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Question}
+The corresponding cumulative distribution function (CDF) has the form
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\columnwidth]{figs/Options.png}
+\label{fig:graph.png}
+\end{figure}
+\end{frame} 
+
+\begin{frame}{Theoretical Solution}
+
+The given PDF is a triangular distribution over $[-1,1]$ with peak at $x=0$. 
+Thus, the probability density function can be written as:
+
+\begin{align}
+f_X(x) =
+\left\{
+\begin{array}{ll}
+0 & x < -1 \
+x + 1 & -1 \le x \le 0 \
+1 - x & 0 \le x \le 1 \\
+0 & x > 1
+\end{array}
+\right.
+\end{align}
+
+
+\end{frame}
+
+\begin{frame}{Verify normalization}
+
+\begin{align}
+\int_{-1}^{0} (x+1)\,dx + \int_{0}^{1} (1-x)\,dx
+\end{align}
+
+\begin{align}
+= \left[\frac{x^2}{2} + x \right]_{-1}^{0} + \left[x - \frac{x^2}{2} \right]_{0}^{1}
+\end{align}
+
+\begin{align}
+= \left(0 - \left(\frac{1}{2} - 1\right)\right) + \left(1 - \frac{1}{2}\right)
+\end{align}
+
+\begin{align}
+= \frac{1}{2} + \frac{1}{2} = 1
+\end{align}
+\end{frame}
+
+\begin{frame}{Compute the CDF}
+
+The cumulative distribution function is:
+
+\begin{align}
+F_X(x) = \int_{-\infty}^{x} f_X(t)\,dt
+\end{align}
+
+\textbf{Case 1: $x < -1$}
+\begin{align}
+F_X(x) = 0
+\end{align}
+
+\textbf{Case 2: $-1 \le x \le 0$}
+\begin{align}
+F_X(x) = \int_{-1}^{x} (t+1)\,dt
+\end{align}
+
+\begin{align}
+= \left[\frac{t^2}{2} + t \right]_{-1}^{x}
+\end{align}
+
+\begin{align}
+= \left(\frac{x^2}{2} + x\right) - \left(\frac{1}{2} - 1\right)
+\end{align}
+
+\begin{align}
+= \frac{x^2}{2} + x + \frac{1}{2}
+\end{align}
+\end{frame}
+
+\begin{frame}{Compute the CDF}
+\textbf{Case 3: $0 \le x \le 1$}
+\begin{align}
+F_X(x) = \int_{-1}^{0} (t+1)\,dt + \int_{0}^{x} (1-t)\,dt
+\end{align}
+
+\begin{align}
+= \frac{1}{2} + \left[x - \frac{x^2}{2}\right]_0^x
+\end{align}
+
+\begin{align}
+= \frac{1}{2} + x - \frac{x^2}{2}
+\end{align}
+
+\textbf{Case 4: $x > 1$}
+\begin{align}
+F_X(x) = 1
+\end{align}
+\end{frame}
+
+\begin{frame}{Final Answer}
+\begin{align}
+F_X(x) =
+\left\{
+\begin{array}{ll}
+0 & x < -1 \\
+\frac{x^2}{2} + x + \frac{1}{2} & -1 \le x \le 0 \\
+\frac{1}{2} + x - \frac{x^2}{2} & 0 \le x \le 1 \\
+1 & x > 1
+\end{array}
+\right.
+\end{align}
+
+From \,\-1 \le x \le 0,\,\ the\,\ graph\,\ is\,\ downward\,\ parabola\,\ and\,\ from\,\  0 \le x \le 1,\,\ the\,\ graph \,\ is \,\ upward\,\ parabola. \,\ Hence \,\ the\,\ answer\,\ is\,\ option\,\ A.
+
+\end{frame}
+
+\begin{frame}[fragile]{Python Code}
+    \begin{lstlisting}
+import numpy as np
+import matplotlib.pyplot as plt
+
+def pdf(x):
+    return np.where(
+        (-1 <= x) & (x <= 0), x + 1,
+        np.where((0 <= x) & (x <= 1), 1 - x, 0)
+    )
+
+def cdf(x):
+    t = np.linspace(-2, x, 1000)   # integration range
+    y = pdf(t)
+    return np.trapz(y, t)
+ \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code}
+    \begin{lstlisting}
+# Generate x values
+x_vals = np.linspace(-2, 2, 200)
+
+# Compute CDF values
+cdf_vals = np.array([cdf(x) for x in x_vals])
+
+# Plot CDF
+plt.figure()
+plt.plot(x_vals, cdf_vals)
+plt.title("CDF (Numerical Integration)")
+plt.xlabel("x")
+plt.ylabel("F(x)")
+plt.grid()
+plt.show()
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}{Plot.py}
+From the graph, theoretical solution matches with the computational solution.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\columnwidth]{figs/Graph.png}
+\label{fig:graph.png}
+\end{figure}
+\end{frame}
+\end{document}

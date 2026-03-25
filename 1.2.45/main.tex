@@ -1,0 +1,191 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{txfonts}
+\usepackage{tkz-euclide}
+\usepackage{listings}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{gvv}
+\usepackage{lmodern}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{labelformat=empty}
+
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+
+\usepackage{tcolorbox}
+\tcbuselibrary{minted,breakable,xparse,skins}
+
+\definecolor{bg}{gray}{0.95}
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+	breakable=true,
+	listing engine=minted,
+	listing only,
+	minted language=#2,
+	minted style=default,
+	minted options={%
+		linenos,
+		gobble=0,
+		breaklines=true,
+		breakafter=,,
+		fontsize=\small,
+		numbersep=8pt,
+		#1},
+	boxsep=0pt,
+	left skip=0pt,
+	right skip=0pt,
+	left=25pt,
+	right=0pt,
+	top=3pt,
+	bottom=3pt,
+	arc=5pt,
+	leftrule=0pt,
+	rightrule=0pt,
+	bottomrule=2pt,
+	toprule=2pt,
+	colback=bg,
+	colframe=orange!70,
+	enhanced,
+	overlay={%
+		\begin{tcbclipinterior}
+			\fill[orange!20!white] (frame.south west) rectangle ([xshift=20pt]frame.north west);
+	\end{tcbclipinterior}},
+}
+
+\lstset{
+	language=C,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	stringstyle=\color{orange},
+	commentstyle=\color{green!60!black},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	breaklines=true,
+	showstringspaces=false,
+}
+
+\begin{document}
+
+\title{1.2.45}
+\date{March 25, 2026}
+\author{Navya Priya - EE25BTECH11045}
+
+\frame{\titlepage}
+
+\begin{frame}{Question}
+Evaluate the limit:
+\begin{align*}
+\lim_{x \to \frac{\pi}{4}} \frac{\cos x - \sin x}{x - \frac{\pi}{4}}
+\end{align*}
+\end{frame}
+
+
+
+\begin{frame}{Theoretical Solution}
+
+Using derivative definition:
+\begin{align}
+f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}
+\end{align}
+
+Let:
+\begin{align}
+f(x) = \cos x - \sin x
+\end{align}
+
+\end{frame}
+
+
+
+\begin{frame}{Rewriting the Expression}
+\begin{align}
+\Rightarrow 
+\frac{\cos x - \sin x}{x - \frac{\pi}{4}}
+=
+\frac{(\cos x - \sin x) - (\cos \frac{\pi}{4} - \sin \frac{\pi}{4})}{x - \frac{\pi}{4}}
+\end{align}
+From (1), 
+\begin{align}
+    \text{a}\,\ = \,\ \frac{\pi}{4}
+\end{align}
+
+\begin{align}
+     \text{f(a)}\,\ &= \,\ \cos\frac{\pi}{4}-\sin\frac{\pi}{4}\\
+      &=0
+\end{align}
+\end{frame}
+
+\begin{frame}{Evaluation}
+\begin{align}
+f'(x) &= -\sin x - \cos x 
+\end{align}
+\begin{align}
+f'\left(\frac{\pi}{4}\right)
+&= -\sin \frac{\pi}{4} - \cos \frac{\pi}{4}\\
+&= -\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}\\
+&= -\sqrt{2}
+\end{align}
+\begin{align}
+\lim_{x \to \frac{\pi}{4}} \frac{\cos x - \sin x}{x - \frac{\pi}{4}} = -\sqrt{2}
+\end{align}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code}
+    \begin{lstlisting}
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define function
+def f(x):
+    return (np.cos(x) - np.sin(x)) / (x - np.pi/4)
+
+# Generate x values (avoid division by zero at pi/4)
+x = np.linspace(0, np.pi/2, 400)
+x = x[x != np.pi/4]   # remove exact pi/4
+
+# Compute y values
+y = f(x)
+
+# Plot function
+plt.figure()
+plt.plot(x, y, label="f(x)")
+ \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code}
+    \begin{lstlisting}
+# Mark x = pi/4
+x0 = np.pi/4
+y0 = -np.sqrt(2)   # limit value
+
+plt.scatter([x0], [y0])
+plt.text(x0, y0, "  (π/4, -√2)")
+
+# Labels and title
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Graph of (cos x - sin x) / (x - π/4)")
+plt.grid()
+plt.legend()
+
+plt.show()
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}{Plot.py}
+From the graph, theoretical solution matches with the computational solution.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\columnwidth]{figs/graph.png}
+\label{fig:graph.png}
+\end{figure}
+\end{frame}
+\end{document}

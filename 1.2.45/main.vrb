@@ -1,0 +1,18 @@
+\frametitle{Python Code}
+\begin{lstlisting}
+# Mark x = pi/4
+x0 = np.pi/4
+y0 = -np.sqrt(2)   # limit value
+
+plt.scatter([x0], [y0])
+plt.text(x0, y0, "  (π/4, -√2)")
+
+# Labels and title
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Graph of (cos x - sin x) / (x - π/4)")
+plt.grid()
+plt.legend()
+
+plt.show()
+    \end{lstlisting}

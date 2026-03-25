@@ -1,0 +1,17 @@
+\frametitle{Python Code}
+\begin{lstlisting}
+# Generate x values
+x_vals = np.linspace(-2, 2, 200)
+
+# Compute CDF values
+cdf_vals = np.array([cdf(x) for x in x_vals])
+
+# Plot CDF
+plt.figure()
+plt.plot(x_vals, cdf_vals)
+plt.title("CDF (Numerical Integration)")
+plt.xlabel("x")
+plt.ylabel("F(x)")
+plt.grid()
+plt.show()
+    \end{lstlisting}
