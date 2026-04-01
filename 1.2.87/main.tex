@@ -1,0 +1,346 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{txfonts}
+\usepackage{tkz-euclide}
+\usepackage{listings}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{gvv}
+\usepackage{lmodern}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{labelformat=empty}  % removes "Figure:"
+
+
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+
+\usepackage{tcolorbox}
+\tcbuselibrary{minted,breakable,xparse,skins}
+
+
+
+\definecolor{bg}{gray}{0.95}
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+	breakable=true,
+	listing engine=minted,
+	listing only,
+	minted language=#2,
+	minted style=default,
+	minted options={%
+		linenos,
+		gobble=0,
+		breaklines=true,
+		breakafter=,,
+		fontsize=\small,
+		numbersep=8pt,
+		#1},
+	boxsep=0pt,
+	left skip=0pt,
+	right skip=0pt,
+	left=25pt,
+	right=0pt,
+	top=3pt,
+	bottom=3pt,
+	arc=5pt,
+	leftrule=0pt,
+	rightrule=0pt,
+	bottomrule=2pt,
+	toprule=2pt,
+	colback=bg,
+	colframe=orange!70,
+	enhanced,
+	overlay={%
+		\begin{tcbclipinterior}
+			\fill[orange!20!white] (frame.south west) rectangle ([xshift=20pt]frame.north west);
+	\end{tcbclipinterior}},
+	#3,
+}
+\lstset{
+	language=C,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	stringstyle=\color{orange},
+	commentstyle=\color{green!60!black},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	breaklines=true,
+	showstringspaces=false,
+}
+\begin{document}
+
+\title 
+{1.2.87}
+\date{March 31,2026}
+
+\author 
+{Navya Priya - EE25BTECH11045}
+\graphicspath{./figs}
+
+\frame{\titlepage}
+\begin{frame}{Question}
+The recursion relation to solve $x = e^x$ using Newton-Raphson method is (EC 2008):
+
+\begin{align*}
+\text{(a)}\quad x_{n+1} &= e^{-x_n} \\
+\text{(b)}\quad x_{n+1} &= x_n - e^{-x_n} \\
+\text{(c)}\quad x_{n+1} &= \frac{1 + e^{-x_n}}{1 - e^{-x_n}} \, x_n \\
+\text{(d)}\quad x_{n+1} &= \frac{x_n^2 e^{-x_n}(1 + x_n) - 1}{x_n - e^{-x_n}}
+\end{align*}
+\end{frame}
+
+\begin{frame}{Newton-Raphson Method}
+The Newton--Raphson method is an iterative numerical technique used to find approximate roots of a nonlinear equation 
+\[
+f(x) = 0.
+\]
+Starting from an initial guess $x_0$, a sequence $\{x_n\}$ is generated using:
+\[
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+\]
+Geometrically, each iteration corresponds to the intersection of the tangent at $(x_n, f(x_n))$ with the $x$-axis.
+\end{frame}
+
+\begin{frame}{Theoretical Soultion}
+    Given:
+\begin{align}
+x = e^x \;\Rightarrow\; f(x) = x - e^x
+\end{align}
+\begin{align}
+f'(x) = 1 - e^x
+\end{align}
+
+Substituting into the iteration formula:
+\begin{align}
+x_{n+1} = x_n - \frac{x_n - e^{x_n}}{1 - e^{x_n}}
+= x_n + \frac{e^{x_n} - x_n}{e^{x_n} - 1}.
+\end{align}
+\end{frame}
+
+\begin{frame}{Iteration}
+    Choose initial guess $x_0 = 1$.
+
+\begin{align}
+x_1 = 1 - \frac{1 - e}{1 - e} = 0
+\end{align}
+
+\begin{align}
+x_2 = 0 - \frac{0 - 1}{1 - 1} \quad \text{(undefined)}
+\end{align}
+
+To avoid division by zero, choose another initial value, say $x_0 = 0.5$:
+
+\begin{align}
+x_1 &= 0.5 - \frac{0.5 - e^{0.5}}{1 - e^{0.5}}\\
+&= 0.5 - 1.770 \approx -1.27
+\end{align}
+\end{frame}
+
+\begin{frame}{Iteration}
+\begin{align}
+x_2 &= -1.27 - \frac{-1.27 - e^{-1.27}}{1 - e^{-1.27}}\\
+&= -1.27 - \frac{-1.27 - 0.280}{1 - 0.280}\\
+&= -1.27 + 2.15 \approx 0.88
+\end{align}
+
+\begin{align}
+x_3 &= 0.88 - \frac{0.88 - e^{0.88}}{1 - e^{0.88}}\\
+&= 0.88 - \frac{-1.53}{-1.41}\\
+&= 0.88 - 1.085 \approx -0.205
+\end{align}
+\end{frame}
+
+\begin{frame}{Observation}
+The values oscillate:
+\[
+0.5 \rightarrow -1.27 \rightarrow 0.88 \rightarrow -0.205 \rightarrow \cdots
+\]
+
+and do not converge.
+
+
+For all real $x$,
+\[
+e^x > x \;\Rightarrow\; f(x) = x - e^x < 0
+\]
+so the equation has no real root.
+
+Also, when
+\[
+f'(x) = 1 - e^x \approx 0,
+\]
+the denominator becomes very small, causing large jumps in iteration.
+
+Hence, the Newton--Raphson method fails to converge for this equation.
+    
+\end{frame}
+
+\begin{frame}[fragile]{Python Code(iteration)}
+    \begin{lstlisting}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define functions
+def option_a(x):
+    return np.exp(-x)
+
+def option_b(x):
+    return x - np.exp(-x)
+
+def option_c(x):
+    denom = (1 - np.exp(-x))
+    if abs(denom) < 1e-6:
+        return np.nan
+    return ((1 + np.exp(-x)) / denom) * x
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code(iteration)}
+    \begin{lstlisting}
+def option_d(x):
+    denom = (x - np.exp(-x))
+    if abs(denom) < 1e-6:
+        return np.nan
+    return (x**2 * np.exp(-x) * (1 + x) - 1) / denom
+
+def actual_plot(x):
+    denom = np.exp(x) - 1
+    if abs(denom) < 1e-6:   # avoid division by zero
+        return np.nan
+    return x - (np.exp(x) - x) / denom
+
+# Iteration function with safety
+def iterate(func, x0, n_iter=15):
+    x = x0
+    values = [x]
+    for _ in range(n_iter):
+        try:
+ \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code(iteration)}
+    \begin{lstlisting}
+            x = func(x)
+            # Avoid overflow ruining plot
+            if abs(x) > 1e6:
+                x = np.nan
+        except:
+            x = np.nan
+        values.append(x)
+    return values
+# Initial guess
+x0 = 0.5
+n_iter = 15
+iters = list(range(n_iter + 1))
+
+# Compute values
+data_a = iterate(option_a, x0, n_iter)
+data_b = iterate(option_b, x0, n_iter)
+data_c = iterate(option_c, x0, n_iter)
+data_d = iterate(option_d, x0, n_iter)
+data_e = iterate(actual_plot, x0, n_iter)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code(iteration)}
+    \begin{lstlisting}
+# Plot separately for clarity
+plt.figure()
+plt.plot(iters, data_a, marker='o', label='Option A')
+plt.figure()
+plt.plot(iters, data_b, marker='o', label='Option B')
+plt.figure()
+plt.plot(iters, data_c, marker='o', label='Option C')
+plt.figure()
+plt.plot(iters, data_d, marker='o', label='Option D')
+plt.figure()
+plt.plot(iters, data_e, marker='o', label='Actual PLot')
+plt.xlabel("Iteration")
+plt.ylabel("x value")
+plt.title("Iteration Behavior (Each Option)")
+plt.legend()
+plt.grid()
+plt.show()
+ \end{lstlisting}
+\end{frame}
+
+\begin{frame}{Iteration Plot}
+    \begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}\includegraphics[width=0.8\linewidth]{figs/Option_A.png}\\ \centering Option-A\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}\includegraphics[width=0.8\linewidth]{figs/Option_B.png}\\ \centering Option-B\end{minipage}
+\end{figure}
+
+ \begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}\includegraphics[width=0.8\linewidth]{figs/OPtion_C.png}\\ \centering Option-C\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}\includegraphics[width=0.8\linewidth]{figs/Option_D.png}\\ \centering Option-D\end{minipage}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Actual Plot}
+    \begin{figure}[H]
+  \centering
+   \includegraphics[width=0.8\textwidth]{figs/Actual_plot.png}
+  \caption{Correct iteration plot }
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Visualization of the Equation $x=e^x$ Using Python}
+\begin{lstlisting}
+    import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate x values
+x = np.linspace(-2, 2, 400)
+
+# Define functions
+y1 = x
+y2 = np.exp(x)
+
+# Create plot
+fig, ax = plt.subplots()
+
+ax.plot(x, y1, label="y = x")
+ax.plot(x, y2, label="y = e^x")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Visualization of the Equation $x=e^x$ Using Python}
+\begin{lstlisting}
+# Move axes to origin
+ax.spines['left'].set_position('zero')
+ax.spines['bottom'].set_position('zero')
+
+# Hide top and right spines
+ax.spines['right'].set_color('none')
+ax.spines['top'].set_color('none')
+
+# Labels and title
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_title("Graph of y = x and y = e^x (Axes at Origin)")
+
+ax.legend()
+ax.grid()
+
+plt.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Graphical Representation}
+    \begin{figure}[H]
+  \centering
+   \includegraphics[width=0.8\textwidth]{figs/Graph.png}
+  \caption{Graph of $x=e^x$ plot} 
+\end{figure}
+\end{frame}
+\end{document}

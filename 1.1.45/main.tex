@@ -1,0 +1,360 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{txfonts}
+\usepackage{tkz-euclide}
+\usepackage{listings}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{gvv}
+\usepackage{lmodern}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{labelformat=empty}  % removes "Figure:"
+
+
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+
+\usepackage{tcolorbox}
+\tcbuselibrary{minted,breakable,xparse,skins}
+
+
+
+\definecolor{bg}{gray}{0.95}
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+	breakable=true,
+	listing engine=minted,
+	listing only,
+	minted language=#2,
+	minted style=default,
+	minted options={%
+		linenos,
+		gobble=0,
+		breaklines=true,
+		breakafter=,,
+		fontsize=\small,
+		numbersep=8pt,
+		#1},
+	boxsep=0pt,
+	left skip=0pt,
+	right skip=0pt,
+	left=25pt,
+	right=0pt,
+	top=3pt,
+	bottom=3pt,
+	arc=5pt,
+	leftrule=0pt,
+	rightrule=0pt,
+	bottomrule=2pt,
+	toprule=2pt,
+	colback=bg,
+	colframe=orange!70,
+	enhanced,
+	overlay={%
+		\begin{tcbclipinterior}
+			\fill[orange!20!white] (frame.south west) rectangle ([xshift=20pt]frame.north west);
+	\end{tcbclipinterior}},
+	#3,
+}
+\lstset{
+	language=C,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	stringstyle=\color{orange},
+	commentstyle=\color{green!60!black},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	breaklines=true,
+	showstringspaces=false,
+}
+\begin{document}
+
+\title 
+{1.1.45}
+\date{April 1st,2026}
+
+\author 
+{Navya Priya - EE25BTECH11045}
+\graphicspath{./figs}
+
+\frame{\titlepage}
+\begin{frame}{Question}
+\section*{1.1.44}
+A signal is processed by a causal filter with transfer function $G(s)$. For a distortion-free output signal waveform, $G(s)$ must \hfill (EE 2007)
+
+\begin{enumerate}
+    \item[(a)] provide zero phase shift for all frequency
+    \item[(b)] provide constant phase shift for all frequency
+    \item[(c)] provide linear phase shift that is proportional to frequency
+    \item[(d)] provide a phase shift that is inversely proportional to frequency
+\end{enumerate}
+
+\bigskip
+
+\section*{1.1.45}
+\textbf{1.1.45} $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with a phase characteristic same as that of the above question if \hfill (EE 2007)
+
+\begin{enumerate}
+    \item[(a)] $\alpha = \beta$
+    \item[(b)] $\alpha = -\beta$
+    \item[(c)] $\alpha = \beta^{1/3}$
+    \item[(d)] $\alpha = \beta^{-1/3}$
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Concept of Distortionless Transmission}
+    A signal is processed by a causal filter with transfer function $G(s)$. For a distortion-free output waveform, determine the required condition on $G(s)$.
+Let the input signal be:
+\[
+x(t)
+\]
+
+Its Fourier Transform is:
+\[
+X(\omega)
+\]
+
+The system has transfer function:
+\[
+G(j\omega)
+\]
+
+Then the output in frequency domain is:
+\[
+Y(\omega) = G(j\omega) X(\omega)
+\]
+\end{frame}
+
+\begin{frame}{}
+For distortionless transmission, the output must be a scaled and delayed version of the input:
+\[
+y(t) = K x(t - t_0)
+\]
+Taking Fourier Transform:
+\[
+Y(\omega) = K e^{-j\omega t_0} X(\omega)
+\]
+Comparing with System Output:
+
+We already have:
+\[
+Y(\omega) = G(j\omega) X(\omega)
+\]
+
+Equating:
+\[
+G(j\omega) X(\omega) = K e^{-j\omega t_0} X(\omega)
+\]
+
+Cancel $X(\omega)$:
+\[
+G(j\omega) = K e^{-j\omega t_0}
+\]
+\end{frame}
+
+\begin{frame}{Interpretation}
+    This gives two important conditions:
+
+\textbf{1. Magnitude Condition}
+\[
+|G(j\omega)| = K = \text{constant}
+\]
+
+\begin{itemize}
+\item No amplitude distortion
+\item All frequencies are scaled equally
+\end{itemize}
+
+\textbf{2. Phase Condition}
+\[
+\angle G(j\omega) = -\omega t_0
+\]
+
+\begin{itemize}
+\item Phase is linear in $\omega$
+\item This ensures constant time delay
+\item Prevents waveform distortion
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Question-1.1.45}
+Given:
+begin{align}
+G(z) = \alpha z^{-1} + \beta z^{-3}
+\end{align}
+
+We need to find the condition such that it has linear phase.
+
+Step 1: Write Frequency Response
+
+Substitute:
+\begin{align}
+z = e^{j\omega}
+\end{align}
+
+\begin{align}
+G(e^{j\omega}) = \alpha e^{-j\omega} + \beta e^{-j3\omega}
+\end{align}
+
+Factor:
+\begin{align}
+G(e^{j\omega}) = e^{-j2\omega} \left( \alpha e^{j\omega} + \beta e^{-j\omega} \right)
+\end{align}
+\end{frame}
+
+\begin{frame}{Analyzing Symmetry}
+    Start from the definition of the frequency response:
+\begin{align}
+G(e^{j\omega}) = \sum_{n=0}^{N-1} h[n] e^{-j\omega n}
+\end{align}
+
+For linear phase, we require:
+\begin{align}
+G(e^{j\omega}) = A(\omega)\, e^{-j\omega n_0}
+\end{align}
+
+where:
+\begin{itemize}
+\item $A(\omega)$ is real-valued
+\item $e^{-j\omega n_0}$ represents a pure delay
+\end{itemize}
+
+Thus, the phase becomes:
+\[
+\angle G(e^{j\omega}) = -\omega n_0
+\]
+\end{frame}
+
+\begin{frame}{Verify Linear Phase Form}
+    If $\alpha = \beta$:
+\[
+G(e^{j\omega}) = \alpha (e^{-j\omega} + e^{-j3\omega})
+\]
+
+Factor:
+\[
+= \alpha e^{-j2\omega}(e^{j\omega} + e^{-j\omega})
+\]
+
+\[
+= 2\alpha e^{-j2\omega} \cos\omega
+\]
+Magnitude:
+\[
+|G(e^{j\omega})| = 2\alpha |\cos\omega|
+\]
+
+Phase:
+\[
+\angle G(e^{j\omega}) = -2\omega
+\]
+
+This is linear in $\omega$, hence distortionless.
+\end{frame}
+
+\begin{frame}[fragile]{Python Code}
+\begin{lstlisting}
+    import numpy as np
+import matplotlib.pyplot as plt
+
+# Frequency range
+w = np.linspace(-np.pi, np.pi, 1000)
+
+# Transfer function G(e^jw)
+def G(w, alpha, beta):
+    return alpha * np.exp(-1j * w) + beta * np.exp(-1j * 3 * w)
+
+# Given options
+options = {
+    "alpha = beta": (1, 1),
+    "alpha = -beta": (1, -1),
+    "alpha = beta/3": (1/3, 1),
+    "alpha = 3beta": (3, 1)
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code}
+\begin{lstlisting}
+# Create plots
+fig, axs = plt.subplots(2, 1, figsize=(10, 8))
+
+for label, (alpha, beta) in options.items():
+    H = G(w, alpha, beta)
+
+    magnitude = np.abs(H)
+    phase = np.unwrap(np.angle(H))
+
+    # Plot magnitude
+    axs[0].plot(w, magnitude, label=label)
+
+    # Plot phase
+    axs[1].plot(w, phase, label=label)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Python Code}
+\begin{lstlisting}
+# Magnitude plot
+axs[0].set_title("Magnitude Response |G(e^{jw})|")
+axs[0].set_xlabel("Frequency (ω)")
+axs[0].set_ylabel("Magnitude")
+axs[0].grid()
+axs[0].legend()
+axs[0].axvline(0)
+
+# Phase plot
+axs[1].set_title("Phase Response ∠G(e^{jw})")
+axs[1].set_xlabel("Frequency (ω)")
+axs[1].set_ylabel("Phase (radians)")
+axs[1].grid()
+axs[1].legend()
+axs[1].axvline(0)
+
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Plot}
+    \begin{figure}[H]
+  \centering
+   \includegraphics[width=0.8\textwidth]{figs/image.png}
+  \caption{Plot }
+\end{figure}
+\end{frame}
+
+\begin{frame}{Plot interpretation}
+\textbf{Case 1}: $\alpha = \beta$
+\begin{itemize}
+    \item Magnitude response has a cosine-like shape.
+    \item Zeros occur at $\omega = \pm \frac{\pi}{2}$.
+    \item The response is symmetric.
+\end{itemize}
+\noindent
+This suggests that the filter exhibits \textbf{linear phase}, which is desirable for distortion-free transmission.
+
+\textbf{Case 2}: $\alpha = -\beta$
+\begin{itemize}
+    \item Magnitude response has a sine-like shape.
+    \item A zero occurs at $\omega = 0$.
+\end{itemize}
+\noindent
+This leads to \textbf{phase instability near $\omega = 0$}, since the phase becomes undefined at points where the magnitude is zero.
+
+\textbf{Case 3}: Other Values of $\alpha$ and $\beta$
+\begin{itemize}
+    \item Magnitude response appears smooth.
+    \item No symmetry is guaranteed in the coefficients.
+\end{itemize}
+\noindent
+In these cases, the phase response is generally \textbf{nonlinear}, resulting in distortion.
+\end{frame}
+
+\end{document}
